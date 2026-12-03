@@ -509,7 +509,8 @@ function automatorwp_dashboard_latest_logs_box() {
             $log_icon = ob_get_clean();
 
             $log_title = ! empty( $log->title ) ? $log->title : __( '(No title)', 'automatorwp' );
-            $log_title = '<strong><a href="' . ct_get_edit_link( 'automatorwp_logs', $log->id ) . '">' . $log_title . '</a></strong>';
+            $log_title = '<strong><a href="' . esc_url( ct_get_edit_link( 'automatorwp_logs', $log->id ) ) . '">' . esc_html( $log_title ) . '</a></strong>';
+            $log_title = wp_kses_post( $log_title );
 
             $types = automatorwp_get_log_types();
             $type = isset( $types[$log->type] ) ? $types[$log->type] : $log->type;

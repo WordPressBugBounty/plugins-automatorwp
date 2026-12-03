@@ -50,10 +50,10 @@ function automatorwp_actions_query_where( $where, $ct_query ) {
     $qv = $ct_query->query_vars;
 
     // Type
-    $where .= automatorwp_custom_table_where( $qv, 'type', 'type', 'string' );
+    $where .= ct_build_where( $qv, 'type', 'type', 'string' );
 
     // Automation ID
-    $where .= automatorwp_custom_table_where( $qv, 'automation_id', 'automation_id', 'integer' );
+    $where .= ct_build_where( $qv, 'automation_id', 'automation_id', 'integer' );
 
     return $where;
 }
@@ -88,4 +88,4 @@ function automatorwp_actions_delete_object( $object_id ) {
     $wpdb->query( "DELETE lm FROM {$logs_meta} lm LEFT JOIN {$logs} l ON l.id = lm.id WHERE l.id IS NULL" );
 
 }
-add_action( 'delete_object', 'automatorwp_actions_delete_object' );
+add_action( 'ct_delete_object', 'automatorwp_actions_delete_object' );

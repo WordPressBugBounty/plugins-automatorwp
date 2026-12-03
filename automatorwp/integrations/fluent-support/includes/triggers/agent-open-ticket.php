@@ -56,7 +56,10 @@ class AutomatorWP_Fluent_Support_Agent_Open_Ticket extends AutomatorWP_Integrati
         $ticket_id = absint( $ticket['id'] );
         $user = wp_get_current_user();
 
-        $agent = $wpdb->get_row( "SELECT * FROM {$wpdb->prefix}fs_persons WHERE email='{$user->user_email}'" );
+        $agent = $wpdb->get_row( $wpdb->prepare(
+			"SELECT * FROM {$wpdb->prefix}fs_persons WHERE email = %s",
+			$user->user_email
+		) );
 
         // Bail if agent not found
         if( ! $agent ) {

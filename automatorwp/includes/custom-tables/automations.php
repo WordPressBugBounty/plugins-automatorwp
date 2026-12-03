@@ -53,13 +53,13 @@ function automatorwp_automations_query_where( $where, $ct_query ) {
     $qv = $ct_query->query_vars;
 
     // Status
-    $where .= automatorwp_custom_table_where( $qv, 'status', 'status', 'string' );
+    $where .= ct_build_where( $qv, 'status', 'status', 'string' );
 
     // Type
-    $where .= automatorwp_custom_table_where( $qv, 'type', 'type', 'string' );
+    $where .= ct_build_where( $qv, 'type', 'type', 'string' );
 
     // User ID
-    $where .= automatorwp_custom_table_where( $qv, 'user_id', 'user_id', 'integer' );
+    $where .= ct_build_where( $qv, 'user_id', 'user_id', 'integer' );
 
     return $where;
 }
@@ -1097,4 +1097,4 @@ function automatorwp_automations_delete_object( $object_id ) {
     }
 
 }
-add_action( 'delete_object', 'automatorwp_automations_delete_object' );
+add_action( 'ct_delete_object', 'automatorwp_automations_delete_object' );
