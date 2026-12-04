@@ -1,55 +1,74 @@
 (function ( $ ) {
 
-    var request = window.location.search;
-    request = request.replace( '?page=automatorwp_import_automation&', '' );
+    var importing = false;
 
-    $.ajax({
-        url: ajaxurl,
-        method: 'POST',
-        data: {
-            action: 'automatorwp_import_automation_from_url',
-            nonce: automatorwp_import_automation.nonce,
-            request: request,
-        },
-        success: function( response ) {
+    $('body').on('click', '#automatorwp-import-automation-button', function(e) {
+        e.preventDefault();
 
-            $('.automatorwp-import-automation-loader').hide();
-            $('.automatorwp-import-automation-icon-default').hide();
+        if( importing ) {
+            return;
+        }
 
-            if( response.success ) {
+        importing = true;
+        $(this).prop('disabled', true);
 
-                $('.automatorwp-import-automation-icon-success').show();
+        var request = window.location.search.replace( /^\?/, '' );
 
-                // Show the success message
-                $('.automatorwp-import-automation-text')
-                    .addClass('automatorwp-import-automation-success')
-                    .html( response.data.message );
+        $('.automatorwp-import-automation-preview').hide();
+        $('.automatorwp-import-automation-status').show();
 
-                // Redirect to the new automation
-                if( response.data.redirect_url !== undefined && response.data.redirect_url.length ) {
-                    window.location.href = response.data.redirect_url;
+        $.ajax({
+            url: ajaxurl,
+            method: 'POST',
+            data: {
+                action: 'automatorwp_import_automation_from_url',
+                nonce: automatorwp_import_automation.nonce,
+                request: request
+            },
+            success: function( response ) {
+
+                $('.automatorwp-import-automation-loader').hide();
+                $('.automatorwp-import-automation-icon-default').hide();
+
+                if( response && response.success ) {
+
+                    $('.automatorwp-import-automation-icon-success').show();
+
+                    // Show the success message
+                    $('.automatorwp-import-automation-text')
+                        .addClass('automatorwp-import-automation-success')
+                        .text( response.data.message );
+
+                    // Redirect to the new automation
+                    if( response.data && typeof response.data.redirect_url === 'string' && response.data.redirect_url.length ) {
+                        window.location.href = response.data.redirect_url;
+                    }
+                } else {
+
+                    var errorMessage = ( response && typeof response.data === 'string' )
+                        ? response.data
+                        : automatorwp_import_automation.error_message;
+
+                    $('.automatorwp-import-automation-icon-error').show();
+
+                    // Show the error message
+                    $('.automatorwp-import-automation-text')
+                        .addClass('automatorwp-import-automation-error')
+                        .text( errorMessage );
                 }
-            } else {
+            },
+            error: function() {
 
+                $('.automatorwp-import-automation-loader').hide();
+                $('.automatorwp-import-automation-icon-default').hide();
                 $('.automatorwp-import-automation-icon-error').show();
 
                 // Show the error message
                 $('.automatorwp-import-automation-text')
                     .addClass('automatorwp-import-automation-error')
-                    .html( response.data );
+                    .text( automatorwp_import_automation.error_message );
             }
-        },
-        error: function( response ) {
-
-            $('.automatorwp-import-automation-loader').hide();
-            $('.automatorwp-import-automation-icon-default').hide();
-            $('.automatorwp-import-automation-icon-error').show();
-
-            // Show the error message
-            $('.automatorwp-import-automation-text')
-                .addClass('automatorwp-import-automation-error')
-                .html( response.data );
-        }
+        });
     });
 
 })( jQuery );

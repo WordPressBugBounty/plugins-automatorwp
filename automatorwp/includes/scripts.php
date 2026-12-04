@@ -168,7 +168,8 @@ function automatorwp_admin_enqueue_scripts( $hook ) {
     // Import automation scripts
     if( $hook === 'automatorwp_page_automatorwp_import_automation' ) {
         wp_localize_script( 'automatorwp-import-automation-js', 'automatorwp_import_automation', array(
-            'nonce' => automatorwp_get_admin_nonce(),
+            'nonce'         => automatorwp_get_admin_nonce(),
+            'error_message' => __( 'An unexpected error occurred while importing the automation. Please try again.', 'automatorwp' ),
         ) );
 
         wp_enqueue_script( 'automatorwp-import-automation-js' );

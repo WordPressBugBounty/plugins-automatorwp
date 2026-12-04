@@ -3546,6 +3546,168 @@ body.automatorwp_page_automatorwp_add_ons {
     40% { box-shadow: 0 2.5em 0 0; }
 }
 
+.automatorwp-import-automation-wrap {
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.automatorwp-import-automation-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.automatorwp-import-automation-header-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.automatorwp-import-automation-header h1 {
+    margin: 8px 0 4px;
+    padding: 0;
+}
+
+.automatorwp-import-automation-header p {
+    margin: 0;
+    color: #50575e;
+    font-size: 14px;
+}
+
+.automatorwp-import-automation-summary {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.automatorwp-import-automation-summary-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.automatorwp-import-automation-summary-label {
+    color: #50575e;
+    margin-right: 4px;
+}
+
+.automatorwp-import-automation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 13px;
+}
+
+.automatorwp-import-automation-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.automatorwp-import-automation-meta-label {
+    color: #646970;
+    font-weight: 500;
+}
+
+.automatorwp-import-automation-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.automatorwp-import-automation-type-badge img {
+    width: 18px;
+    height: 18px;
+}
+
+.automatorwp-import-automation-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.automatorwp-import-automation-column {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 16px;
+}
+
+.automatorwp-import-automation-column .automatorwp-title {
+    margin-top: 0;
+}
+
+.automatorwp-import-automation-column .automatorwp-automation-item:last-child {
+    margin-bottom: 0;
+}
+
+.automatorwp-import-automation-option {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 3px;
+    padding: 0 6px;
+    font-size: 13px;
+    line-height: 22px;
+    font-weight: 500;
+}
+
+.automatorwp-import-automation-item-options {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+    font-size: 12px;
+    color: #50575e;
+    line-height: 1.5;
+}
+
+.automatorwp-import-automation-item-option-row {
+    margin-bottom: 3px;
+    word-break: break-word;
+}
+
+.automatorwp-import-automation-item-option-row:last-child {
+    margin-bottom: 0;
+}
+
+.automatorwp-import-automation-item-option-key {
+    font-weight: 600;
+    color: #2c3338;
+    margin-right: 4px;
+}
+
+.automatorwp-import-automation-actions-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.automatorwp-import-automation-error-box {
+    max-width: 640px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.automatorwp-import-automation-error-box .automatorwp-notice-error {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+@media (max-width: 782px) {
+    .automatorwp-import-automation-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .automatorwp-import-automation-actions-bar {
+        flex-direction: column;
+    }
+}
+
 /* -------------------------------------------
     Admin Menu
    ------------------------------------------- */
