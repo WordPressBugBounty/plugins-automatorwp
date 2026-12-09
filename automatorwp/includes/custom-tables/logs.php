@@ -728,8 +728,13 @@ function automatorwp_log_field_cb( $field_args, $field ) {
  */
 function automatorwp_log_array_display( $value, $level = 0 ) {
 
+    if( empty( $value ) ) return '&nbsp;';
+
     // Check if not is an associative array
     if( $level === 0 && array_keys( $value ) === range( 0, count( $value ) - 1 ) && ! is_array( $value[0] ) ) {
+        // Escape the whole array
+        $value = array_map( 'esc_html', $value );
+
         // Implode array values by a comma-separated list
         return implode( ', ', $value );
     }
@@ -743,6 +748,8 @@ function automatorwp_log_array_display( $value, $level = 0 ) {
     }
 
     foreach ( $value as $k => $v ) {
+
+        if( empty( $v ) ) $new_value = '&nbsp;';
 
         // Add a inner padding per level
         $new_value .= str_repeat( $padding_char, $level );

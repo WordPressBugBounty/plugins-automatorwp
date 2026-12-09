@@ -182,8 +182,8 @@ class AutomatorWP_WordPress_Update_User extends AutomatorWP_Integration_Action {
         global $wpdb;
 
         // Shorthand
-        $user_login = $action_options['user_login'];
-        $user_email = $action_options['user_email'];
+        $user_login = sanitize_text_field( $action_options['user_login'] );
+        $user_email = sanitize_text_field( $action_options['user_email'] );
         $role = $action_options['role'];
 
         $user_data = array();

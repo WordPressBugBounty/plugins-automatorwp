@@ -119,7 +119,17 @@ function automatorwp_insert_log( $log_data = array(), $log_meta = array() ) {
 
 function automatorwp_sanitize_log_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta ) {
 
-    if( is_string( $meta_value ) ) {
+    if( is_array( $meta_value ) ) {
+
+        foreach( $meta_value as $key => $value ) {
+
+            if( is_string( $value ) ) {
+                $meta_value[$key] = wp_kses_post( $value );
+            }
+
+        }
+
+    } else if( is_string( $meta_value ) ) {
         $meta_value = wp_kses_post( $meta_value );
     }
 
