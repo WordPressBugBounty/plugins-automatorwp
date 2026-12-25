@@ -75,8 +75,6 @@ function automatorwp_insert_log( $log_data = array(), $log_meta = array() ) {
             $meta_value = automatorwp_sanitize_log_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
 
             // Apply the standard meta value sanitizations
-            $meta_value = wp_unslash( $meta_value );
-            $meta_value = esc_sql( $meta_value );
             $meta_value = sanitize_meta( $meta_key, $meta_value, $ct_table->name );
             $meta_value = maybe_serialize( $meta_value );
 
@@ -117,27 +115,114 @@ function automatorwp_insert_log( $log_data = array(), $log_meta = array() ) {
 
 }
 
-function automatorwp_sanitize_log_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta ) {
+/**
+ * Recursively sanitize log meta array keys and string values
+ *
+ * @since 6.1.8
+ *
+ * @param mixed $value The value to sanitize
+ *
+ * @return mixed
+ */
+function automatorwp_sanitize_log_meta_value_recursive( $value ) {
 
-    if( is_array( $meta_value ) ) {
+    if( is_array( $value ) ) {
+        $sanitized = array();
 
-        foreach( $meta_value as $key => $value ) {
-
-            if( is_string( $value ) ) {
-                $meta_value[$key] = wp_kses_post( $value );
-            }
-
+        foreach( $value as $key => $sub_value ) {
+            $clean_key = is_string( $key ) ? sanitize_text_field( $key ) : $key;
+            $sanitized[ $clean_key ] = automatorwp_sanitize_log_meta_value_recursive( $sub_value );
         }
 
-    } else if( is_string( $meta_value ) ) {
-        $meta_value = wp_kses_post( $meta_value );
+        return $sanitized;
     }
+
+    if( is_string( $value ) ) {
+        return wp_kses_post( $value );
+    }
+
+    return $value;
+}
+
+function automatorwp_sanitize_log_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta ) {
+
+    $meta_value = automatorwp_sanitize_log_meta_value_recursive( $meta_value );
 
     $meta_value = apply_filters( 'automatorwp_sanitize_log_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
 
 
     return $meta_value;
 }
+
+/**
+ * Safely unserialize data without allowing PHP object instantiation
+ *
+ * @since 6.1.8
+ *
+ * @param mixed $data Data to unserialize if needed
+ *
+ * @return mixed
+ */
+function automatorwp_maybe_unserialize( $data ) {
+
+    if( is_serialized( $data ) ) {
+        return @unserialize( trim( $data ), array( 'allowed_classes' => false ) );
+    }
+
+    return $data;
+}
+
+/**
+ * Short-circuit log metadata retrieval to unserialize values safely without allowing objects
+ *
+ * @since 6.1.8
+ *
+ * @param null|array|string $check     The value to return instead of CT default lookup
+ * @param int               $object_id The log ID
+ * @param string            $meta_key  The meta key
+ * @param bool              $single    Whether to return a single value
+ *
+ * @return mixed
+ */
+function automatorwp_get_logs_metadata( $check, $object_id, $meta_key, $single ) {
+
+    if( null !== $check ) {
+        return $check;
+    }
+
+    if( ! $meta_key ) {
+        return $check;
+    }
+
+    global $ct_table;
+
+    if( ! is_a( $ct_table, 'CT_Table' ) || ! $ct_table->meta ) {
+        return $check;
+    }
+
+    $meta_cache = wp_cache_get( $object_id, $ct_table->meta->name );
+
+    if( ! $meta_cache ) {
+        $meta_cache = ct_update_meta_cache( $ct_table->meta->name, array( $object_id ) );
+        $meta_cache = ( is_array( $meta_cache ) && isset( $meta_cache[ $object_id ] ) ) ? $meta_cache[ $object_id ] : array();
+    }
+
+    if( isset( $meta_cache[ $meta_key ] ) ) {
+        if( $single ) {
+            // Wrap in an array because ct_get_object_meta() unwraps $check[0] when $single && is_array( $check )
+            return array( automatorwp_maybe_unserialize( $meta_cache[ $meta_key ][0] ) );
+        } else {
+            return array_map( 'automatorwp_maybe_unserialize', $meta_cache[ $meta_key ] );
+        }
+    }
+
+    if( $single ) {
+        return '';
+    } else {
+        return array();
+    }
+}
+add_filter( 'ct_get_automatorwp_logs_metadata', 'automatorwp_get_logs_metadata', 10, 4 );
 
 /**
  * Get the log object data
